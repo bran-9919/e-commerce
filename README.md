@@ -57,6 +57,14 @@ Other scripts: `npm run build` (production build into `dist/`), `npm run preview
 - **Module 5 — Dynamic JavaScript books catalog:** `/books` page rendering the catalog from data, full/half star ratings, sale prices, loading state, and sorting (Price Low→High, Price High→Low, Rating).
 - **Module 6 — React (Vite + React 19 + react-router-dom v6 + Font Awesome React):** routes `/`, `/books`, `/books/:id`, `/cart`; nav with live cart count badge and mobile drawer (`menu--open`); book detail with Add to cart → Checkout and 4 Recommended books; cart with live quantity, Remove, Subtotal / 10% Tax / Total and empty-cart state; image loading skeletons.
 
+## Deploy (GitHub Pages)
+
+The production build is served at [https://bran-9919.github.io/e-commerce/](https://bran-9919.github.io/e-commerce/). Vite `base` is `/e-commerce/` for `npm run build` and `npm run preview`; local `npm run dev` still uses `/`.
+
+`.github/workflows/deploy.yml` builds on pushes to `main` (and `workflow_dispatch`) and publishes `dist/` with the official GitHub Pages Actions. After merging, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** (instead of “Deploy from a branch”) so Pages serves the compiled bundle rather than the raw source `index.html`.
+
+The build also writes `dist/404.html` (a copy of `index.html`) so direct visits and refreshes on `/e-commerce/books`, `/e-commerce/books/1`, and `/e-commerce/cart` load the SPA.
+
 ## Deploy (Vercel)
 
 `vercel.json` rewrites every path to `index.html`, so opening `/books/1` or `/cart` directly works after deployment. Push to GitHub, import the repo in Vercel, and deploy (build command `npm run build`, output `dist`).
