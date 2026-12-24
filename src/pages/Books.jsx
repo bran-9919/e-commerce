@@ -1,20 +1,34 @@
 import { useState } from "react";
-import Book from "../components/Book.jsx";
-import { bookPrice } from "../data.js";
+import Book from "../components/ui/Book.jsx";
 
-export default function Books({ books: initialBooks }) {
+function Books({ books: initialBooks }) {
   const [books, setBooks] = useState(initialBooks);
 
   function filterBooks(filter) {
-    const sorted = books.slice();
+    console.log(filter);
     if (filter === "LOW_TO_HIGH") {
-      sorted.sort((a, b) => bookPrice(a) - bookPrice(b));
-    } else if (filter === "HIGH_TO_LOW") {
-      sorted.sort((a, b) => bookPrice(b) - bookPrice(a));
-    } else if (filter === "RATING") {
-      sorted.sort((a, b) => b.rating - a.rating);
+      setBooks(
+        books
+          .slice()
+          .sort(
+            (a, b) =>
+              (a.salePrice || a.originalPrice) - (b.salePrice || b.originalPrice)
+          )
+      );
     }
-    setBooks(sorted);
+    if (filter === "HIGH_TO_LOW") {
+      setBooks(
+        books
+          .slice()
+          .sort(
+            (a, b) =>
+              (b.salePrice || b.originalPrice) - (a.salePrice || a.originalPrice)
+          )
+      );
+    }
+    if (filter === "RATING") {
+      setBooks(books.slice().sort((a, b) => b.rating - a.rating));
+    }
   }
 
   return (
@@ -24,12 +38,13 @@ export default function Books({ books: initialBooks }) {
           <div className="books__container">
             <div className="row">
               <div className="books__header">
-                <h2 className="section__title books__header--title">All Books</h2>
+                <h2 className="section__title books__header--title">
+                  All Books
+                </h2>
                 <select
                   id="filter"
                   defaultValue="DEFAULT"
                   onChange={(event) => filterBooks(event.target.value)}
-                  aria-label="Sort books"
                 >
                   <option value="DEFAULT" disabled>
                     Sort
@@ -51,3 +66,5 @@ export default function Books({ books: initialBooks }) {
     </div>
   );
 }
+
+export default Books;

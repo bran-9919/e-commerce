@@ -1,9 +1,14 @@
 import { Link } from "react-router-dom";
-import { bookPrice } from "../data.js";
+import EmptyCart from "../assets/empty_cart.svg";
 
-export default function Cart({ cart, changeQuantity, removeItem }) {
-  const total = () =>
-    cart.reduce((sum, item) => sum + bookPrice(item) * item.quantity, 0);
+function Cart({ cart, changeQuantity, removeItem }) {
+  function total() {
+    let price = 0;
+    cart.forEach((item) => {
+      price += +((item.salePrice || item.originalPrice) * item.quantity);
+    });
+    return price;
+  }
 
   return (
     <div id="books__body">
@@ -20,43 +25,60 @@ export default function Cart({ cart, changeQuantity, removeItem }) {
                 <span className="cart__total">Price</span>
               </div>
               <div className="cart__body">
-                {cart.map((item) => (
-                  <div className="cart__item" key={item.id}>
-                    <div className="cart__book">
-                      <img src={item.url} className="cart__book--img" alt={item.title} />
-                      <div className="cart__book--info">
-                        <span className="cart__book--title">{item.title}</span>
-                        <span className="cart__book--price">
-                          ${bookPrice(item).toFixed(2)}
-                        </span>
-                        <button
-                          className="cart__book--remove"
-                          onClick={() => removeItem(item)}
-                        >
-                          Remove
-                        </button>
+                {cart.map((book) => {
+                  return (
+                    <div className="cart__item" key={book.id}>
+                      <div className="cart__book">
+                        <img
+                          src={book.url}
+                          className="cart__book--img"
+                          alt=""
+                        />
+                        <div className="cart__book--info">
+                          <span className="cart__book--title">
+                            {book.title}
+                          </span>
+                          <span className="cart__book--price">
+                            ${(book.salePrice || book.originalPrice).toFixed(2)}
+                          </span>
+                          <button
+                            className="cart__book--remove"
+                            onClick={() => removeItem(book)}
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      </div>
+                      <div className="cart__quantity">
+                        <input
+                          type="number"
+                          min={0}
+                          max={99}
+                          className="cart__input"
+                          value={book.quantity}
+                          onChange={(event) =>
+                            changeQuantity(book, event.target.value)
+                          }
+                        />
+                      </div>
+                      <div className="cart__total">
+                        $
+                        {(
+                          (book.salePrice || book.originalPrice) *
+                          book.quantity
+                        ).toFixed(2)}
                       </div>
                     </div>
-                    <div className="cart__quantity">
-                      <input
-                        type="number"
-                        min={0}
-                        max={99}
-                        className="cart__input"
-                        value={item.quantity}
-                        onChange={(event) => changeQuantity(item, event.target.value)}
-                        aria-label={`Quantity of ${item.title}`}
-                      />
-                    </div>
-                    <div className="cart__total">
-                      ${(bookPrice(item) * item.quantity).toFixed(2)}
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
               {cart.length === 0 && (
                 <div className="cart__empty">
-                  <img src="/assets/empty_cart.svg" alt="" className="cart__empty--img" />
+                  <img
+                    src={EmptyCart}
+                    alt=""
+                    className="cart__empty--img"
+                  />
                   <h2>You don't have any books in your cart!</h2>
                   <Link to="/books">
                     <button className="btn">Browse books</button>
@@ -92,3 +114,5 @@ export default function Cart({ cart, changeQuantity, removeItem }) {
     </div>
   );
 }
+
+export default Cart;

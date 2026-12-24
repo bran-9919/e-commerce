@@ -1,6 +1,6 @@
 # Library E-Commerce — Unified FES Project (Modules 3–6)
 
-One cohesive project for the FES **Library** bookstore. The latest version (Module 6 React app) lives right at the root, so opening this folder in VS Code shows every essential file. The earlier vanilla HTML/CSS/JS stages are kept in Git history and can be viewed anytime (see below).
+One cohesive project for the FES **Library** bookstore. The latest version (Module 6 React app, aligned with the FES Module 6 standards) lives right at the root, so opening this folder in VS Code shows every essential file. The earlier vanilla HTML/CSS/JS stages are kept in Git history and can be viewed anytime (see below).
 
 ## Open & run
 
@@ -15,12 +15,51 @@ npm run dev        # Vite dev server → http://localhost:5173
 
 Other scripts: `npm run build` (production build into `dist/`), `npm run preview` (serve the build), `npm run lint` (oxlint).
 
+## Project structure (Module 6)
+
+```
+├── index.html
+├── package.json
+├── vite.config.js
+├── vercel.json              # SPA rewrite so direct URLs like /books/1 or /cart work on Vercel
+├── public/favicon.svg
+└── src/
+    ├── main.jsx             # entry; registers Font Awesome icons with library.add(...)
+    ├── App.jsx              # BrowserRouter as Router, Routes, cart state (addToCart, changeQuantity, removeItem, numberOfItems)
+    ├── data.js              # book catalog
+    ├── index.css
+    ├── assets/              # logo, hero illustration, book covers, empty cart image
+    ├── pages/
+    │   ├── Home.jsx
+    │   ├── Books.jsx
+    │   ├── BookInfo.jsx
+    │   └── Cart.jsx
+    └── components/
+        ├── Nav.jsx
+        ├── Landing.jsx
+        ├── Highlights.jsx
+        ├── Featured.jsx
+        ├── Discounted.jsx
+        ├── Explore.jsx
+        ├── Footer.jsx
+        ├── ScrollToTop.jsx
+        └── ui/
+            ├── Book.jsx     # cover loading skeleton (new Image() + useEffect + mountedRef)
+            ├── Highlight.jsx
+            ├── Price.jsx
+            └── Rating.jsx
+```
+
 ## What's built in
 
-- **Module 3 — Static responsive HTML & CSS storefront:** navbar with mobile menu, Hero/Landing, Highlights, Featured & Latest Books, Explore More Books, Footer; wave dividers, center-out nav underlines, responsive desktop/tablet/phone layout. Its styles and assets carry forward into the React app.
+- **Module 3 — Static responsive HTML & CSS storefront:** navbar with mobile menu, Hero/Landing, Highlights, Featured & Latest Books, Explore More Books, Footer; wave dividers, center-out nav underlines, responsive desktop/tablet/phone layout. Its styles carry forward into the React app.
 - **Module 4:** pure JavaScript Mastery — the curriculum has no E-Commerce build in Module 4.
 - **Module 5 — Dynamic JavaScript books catalog:** `/books` page rendering the catalog from data, full/half star ratings, sale prices, loading state, and sorting (Price Low→High, Price High→Low, Rating).
-- **Module 6 — React (Vite + React 19 + react-router-dom v6):** routes `/`, `/books`, `/books/:id`, `/cart`; nav with live cart count badge and mobile drawer; book detail with Add to Cart → Checkout and 4 Recommended books; cart with live quantity, Remove, Subtotal / 10% Tax / Total and empty-cart state; image loading skeletons.
+- **Module 6 — React (Vite + React 19 + react-router-dom v6 + Font Awesome React):** routes `/`, `/books`, `/books/:id`, `/cart`; nav with live cart count badge and mobile drawer (`menu--open`); book detail with Add to cart → Checkout and 4 Recommended books; cart with live quantity, Remove, Subtotal / 10% Tax / Total and empty-cart state; image loading skeletons.
+
+## Deploy (Vercel)
+
+`vercel.json` rewrites every path to `index.html`, so opening `/books/1` or `/cart` directly works after deployment. Push to GitHub, import the repo in Vercel, and deploy (build command `npm run build`, output `dist`).
 
 ## View the earlier stages
 
